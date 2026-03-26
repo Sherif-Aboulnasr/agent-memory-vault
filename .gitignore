@@ -1,0 +1,28 @@
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+.obsidian/core-plugins-migration.json
+.obsidian/appearance.json
+.obsidian/hotkeys.json
+.obsidian/community-plugins.json
+.obsidian/graph.json
+.obsidian/bookmarks.json
+
+# Keep these Obsidian files (they're part of the blueprint)
+# !.obsidian/app.json
+# !.obsidian/templates/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/

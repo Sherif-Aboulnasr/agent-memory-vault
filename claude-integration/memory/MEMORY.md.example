@@ -1,0 +1,41 @@
+# Memory Index
+
+This file is auto-loaded by Claude Code at the start of every conversation.
+Each entry is a one-line pointer to a memory file. Keep it under 200 lines.
+
+## Format
+
+```markdown
+- [filename.md](filename.md) — Brief description (under 150 chars)
+```
+
+## Example entries
+
+- [feedback_testing.md](feedback_testing.md) — Integration tests must hit real DB, never mock
+- [user_role.md](user_role.md) — Senior backend engineer, new to React frontend
+- [project_auth_rewrite.md](project_auth_rewrite.md) — Auth middleware rewrite driven by compliance, not tech debt
+- [reference_linear.md](reference_linear.md) — Pipeline bugs tracked in Linear project "INGEST"
+
+## Memory file format
+
+Each memory file uses this frontmatter:
+
+```markdown
+---
+name: Human-readable title
+description: One-line description used for relevance matching
+type: user|feedback|project|reference
+---
+
+Memory content here. For feedback/project types, structure as:
+- Rule or fact
+- **Why:** the motivation
+- **How to apply:** when/where this kicks in
+```
+
+## Types
+
+- **user** — Role, preferences, expertise, how to tailor responses
+- **feedback** — Corrections and confirmations about approach
+- **project** — Active work context, goals, deadlines
+- **reference** — Pointers to external systems and resources

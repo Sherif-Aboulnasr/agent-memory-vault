@@ -1,0 +1,52 @@
+# Project CLAUDE.md — Brain Vault Integration Example
+
+# This file shows how to integrate the brain vault into your CLAUDE.md
+# so that Claude Code (or any AI agent) uses it proactively.
+# Copy the relevant sections into your own CLAUDE.md and adjust paths.
+
+---
+
+## Memory
+
+Two complementary layers — use both, don't duplicate between them.
+
+### Claude Code Memory (auto-loaded)
+
+`~/.claude/projects/.../memory/` — lightweight, always in context. For:
+- User preferences and feedback
+- Active project state
+- Quick behavioral notes
+
+### Brain Vault (proactive)
+
+`path/to/your/vault/` — Obsidian-style linked knowledge graph. For durable, structured knowledge.
+
+**Use this proactively.** Don't wait to be asked. If a meaningful decision is made, a non-obvious piece of context comes up, a new person is mentioned, or a project's direction shifts — capture it in the vault without being told to. The goal is that future sessions have rich context to draw from, not just what happened to get saved in chat. Think of it like taking notes in a meeting — you don't ask permission, you just write down what matters.
+
+| Folder | Use for |
+|---|---|
+| `00-Inbox/` | Quick captures, anything without a home yet |
+| `02-Projects/` | Project notes, organized by **concept** not org |
+| `03-Knowledge/` | Evergreen facts, reference material |
+| `04-People/` | Who's involved, roles, preferences |
+| `06-Concepts/` | Reusable ideas, patterns, mental models |
+| `07-Decisions/` | Architectural choices, trade-off reasoning |
+
+**Writing a note:**
+1. Create `.md` in the appropriate folder with frontmatter (`title`, `type`, `tags`, `related`)
+2. Add `[[wiki-links]]` to related notes where meaningful
+3. For project notes, include `project` and `category_path` in frontmatter
+4. Run regroup after writing: `python3 path/to/vault/05-Systems/scripts/regroup_notes.py`
+
+---
+
+## How Claude Code Memory Types Map to Brain Vault Folders
+
+| Claude Code Memory Type | Brain Vault Equivalent |
+|---|---|
+| `user` (preferences, role) | `04-People/` + `06-Concepts/` |
+| `feedback` (behavioral guidance) | `05-Systems/` (as protocols) |
+| `project` (active state) | `02-Projects/` |
+| `reference` (external pointers) | `03-Knowledge/` |
+
+The Claude Code layer is for fast, lightweight recall. The brain vault is for durable, structured knowledge that benefits from linking and traversal.
